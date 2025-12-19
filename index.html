@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualisasi Program ATM Java</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4CAF50;
+        }
+        
+        h1 {
+            color: black;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #3498db;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            margin: 20px 0 10px;
+        }
+        
+        p {
+            margin: 15px 0;
+            color: black;
+        }
+        
+        .code-visual {
+            background-color: #263238;
+            color: #f8f8f2;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .output-visual {
+            background-color: #000;
+            color: #00ff00;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .code-line {
+            margin: 5px 0;
+            padding-left: 10px;
+        }
+        
+        .keyword {
+            color: #569cd6;
+        }
+        
+        .string {
+            color: #ce9178;
+        }
+        
+        .number {
+            color: #b5cea8;
+        }
+        
+        .class-name {
+            color: #4ec9b0;
+        }
+        
+        .explanation-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .features-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .features-box {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ATM Sederhana dengan Java</h1>
+            <h1><p>Belajar java</p></h1>
+        </header>
+        
+        <div class="explanation-box">
+            <h2>Deskripsi Program</h2>
+            <p>Program ini adalah simulasi ATM sederhana yang dibuat menggunakan bahasa pemrograman Java. Program berjalan di console/terminal dan memungkinkan pengguna untuk melakukan beberapa operasi perbankan dasar seperti cek saldo, setor tunai, dan tarik tunai.</p>
+        </div>
+        
+        <h2>Struktur Kode Program</h2>
+        <div class="code-visual">
+            <div class="code-line"><span class="keyword">package</span> day1;</div>
+            <div class="code-line"><span class="keyword">import</span> java.util.Scanner;</div>
+            <div class="code-line">&nbsp;</div>
+            <div class="code-line"><span class="keyword">public class</span> <span class="class-name">day1</span> {</div>
+            <div class="code-line">    <span class="keyword">public static void</span> main(String[] args) {</div>
+            <div class="code-line">        Scanner scanner = <span class="keyword">new</span> Scanner(System.in);</div>
+            <div class="code-line">        </div>
+            <div class="code-line">        <span class="keyword">double</span> saldo = <span class="number">500000</span>;</div>
+            <div class="code-line">        <span class="keyword">int</span> pilihan;</div>
+            <div class="code-line">        </div>
+            <div class="code-line">        <span class="keyword">do</span> {</div>
+            <div class="code-line">            System.out.println(<span class="string">"=========================="</span>);</div>
+            <div class="code-line">            System.out.println(<span class="string">"-- SELAMAT DATANG DI ATM --"</span>);</div>
+            <div class="code-line">            System.out.println(<span class="string">"=========================="</span>);</div>
+            <div class="code-line">            System.out.println(<span class="string">"1. Cek Saldo"</span>);</div>
+            <div class="code-line">            System.out.println(<span class="string">"2. Setor Tunai"</span>);</div>
+            <div class="code-line">            System.out.println(<span class="string">"3. Tarik Tunai"</span>);</div>
+            <div class="code-line">            System.out.println(<span class="string">"4. Keluar"</span>);</div>
+            <div class="code-line">            System.out.println(<span class="string">"=========================="</span>);</div>
+            <div class="code-line">            System.out.print(<span class="string">"Pilih menu: "</span>);</div>
+            <div class="code-line">            pilihan = scanner.nextInt();</div>
+            <div class="code-line">            </div>
+            <div class="code-line">            <span class="keyword">switch</span> (pilihan) {</div>
+            <div class="code-line">                <span class="keyword">case</span> <span class="number">1</span>:</div>
+            <div class="code-line">                    System.out.println(<span class="string">"=========================="</span>);</div>
+            <div class="code-line">                    System.out.println(<span class="string">"Saldo Anda saat ini: Rp "</span> + saldo);</div>
+            <div class="code-line">                    System.out.println(<span class="string">"=========================="</span>);</div>
+            <div class="code-line">                    <span class="keyword">break</span>;</div>
+            <div class="code-line">                    </div>
+            <div class="code-line">                <span class="keyword">case</span> <span class="number">2</span>:</div>
+            <div class="code-line">                    System.out.print(<span class="string">"Masukkan jumlah yang akan disetor: Rp "</span>);</div>
+            <div class="code-line">                    <span class="keyword">double</span> setor = scanner.nextDouble();</div>
+            <div class="code-line">                    <span class="keyword">if</span> (setor > <span class="number">0</span>) {</div>
+            <div class="code-line">                        saldo += setor;</div>
+            <div class="code-line">                        System.out.println(<span class="string">"Setor tunai berhasil, Saldo Anda sekarang: Rp "</span> + saldo);</div>
+            <div class="code-line">                    } <span class="keyword">else</span> {</div>
+            <div class="code-line">                        System.out.println(<span class="string">"Jumlah setor tidak valid!"</span>);</div>
+            <div class="code-line">                    }</div>
+            <div class="code-line">                    <span class="keyword">break</span>;</div>
+            <div class="code-line">                    </div>
+            <div class="code-line">                <span class="keyword">case</span> <span class="number">3</span>:</div>
+            <div class="code-line">                    System.out.print(<span class="string">"Masukkan jumlah yang akan ditarik: Rp "</span>);</div>
+            <div class="code-line">                    <span class="keyword">double</span> tarik = scanner.nextDouble();</div>
+            <div class="code-line">                    <span class="keyword">if</span> (tarik > <span class="number">0</span> && tarik <= saldo) {</div>
+            <div class="code-line">                        saldo -= tarik;</div>
+            <div class="code-line">                        System.out.println(<span class="string">"Tarik tunai berhasil, Saldo Anda sekarang: Rp "</span> + saldo);</div>
+            <div class="code-line">                    } <span class="keyword">else if</span> (tarik > saldo) {</div>
+            <div class="code-line">                        System.out.println(<span class="string">"Saldo tidak mencukupi!"</span>);</div>
+            <div class="code-line">                    } <span class="keyword">else</span> {</div>
+            <div class="code-line">                        System.out.println(<span class="string">"Jumlah tarik tidak valid!"</span>);</div>
+            <div class="code-line">                    }</div>
+            <div class="code-line">                    <span class="keyword">break</span>;</div>
+            <div class="code-line">                    </div>
+            <div class="code-line">                <span class="keyword">case</span> <span class="number">4</span>:</div>
+            <div class="code-line">                    System.out.println(<span class="string">"=========================="</span>);</div>
+            <div class="code-line">                    System.out.println(<span class="string">"Terima kasih telah menggunakan ATM kami!"</span>);</div>
+            <div class="code-line">                    System.out.println(<span class="string">"=========================="</span>);</div>
+            <div class="code-line">                    <span class="keyword">break</span>;</div>
+            <div class="code-line">                    </div>
+            <div class="code-line">                <span class="keyword">default</span>:</div>
+            <div class="code-line">                    System.out.println(<span class="string">"Pilihan tidak valid. Silakan coba lagi."</span>);</div>
+            <div class="code-line">            }</div>
+            <div class="code-line">            </div>
+            <div class="code-line">        } <span class="keyword">while</span> (pilihan != <span class="number">4</span>);</div>
+            <div class="code-line">        </div>
+            <div class="code-line">        scanner.close();</div>
+            <div class="code-line">    }</div>
+            <div class="code-line">}</div>
+        </div>
+        
+        <h2>Output Program </h2>
+        <div class="output-visual">
+            <div class="code-line">==========================</div>
+            <div class="code-line">-- SELAMAT DATANG DI ATM --</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">1. Cek Saldo</div>
+            <div class="code-line">2. Setor Tunai</div>
+            <div class="code-line">3. Tarik Tunai</div>
+            <div class="code-line">4. Keluar</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">Pilih menu: 1</div>
+            <div class="code-line">&nbsp;</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">Saldo Anda saat ini: Rp 500000.0</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">&nbsp;</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">-- SELAMAT DATANG DI ATM --</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">1. Cek Saldo</div>
+            <div class="code-line">2. Setor Tunai</div>
+            <div class="code-line">3. Tarik Tunai</div>
+            <div class="code-line">4. Keluar</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">Pilih menu: 2</div>
+            <div class="code-line">&nbsp;</div>
+            <div class="code-line">Masukkan jumlah yang akan disetor: Rp 200000</div>
+            <div class="code-line">Setor tunai berhasil, Saldo Anda sekarang: Rp 700000.0</div>
+            <div class="code-line">&nbsp;</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">-- SELAMAT DATANG DI ATM --</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">1. Cek Saldo</div>
+            <div class="code-line">2. Setor Tunai</div>
+            <div class="code-line">3. Tarik Tunai</div>
+            <div class="code-line">4. Keluar</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">Pilih menu: 3</div>
+            <div class="code-line">&nbsp;</div>
+            <div class="code-line">Masukkan jumlah yang akan ditarik: Rp 150000</div>
+            <div class="code-line">Tarik tunai berhasil, Saldo Anda sekarang: Rp 550000.0</div>
+            <div class="code-line">&nbsp;</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">-- SELAMAT DATANG DI ATM --</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">1. Cek Saldo</div>
+            <div class="code-line">2. Setor Tunai</div>
+            <div class="code-line">3. Tarik Tunai</div>
+            <div class="code-line">4. Keluar</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">Pilih menu: 4</div>
+            <div class="code-line">&nbsp;</div>
+            <div class="code-line">==========================</div>
+            <div class="code-line">Terima kasih telah menggunakan ATM kami!</div>
+            <div class="code-line">==========================</div>
+        </div>
+        
+        <h2>Fitur dan Konsep yang Digunakan</h2>
+        <div class="features-box">
+            <div class="feature">
+                <h3>1. Input/Output</h3>
+                <p>Menggunakan Scanner untuk input dan System.out untuk output ke console.</p>
+            </div>
+            <div class="feature">
+                <h3>2. Perulangan</h3>
+                <p>Loop do-while untuk menampilkan menu berulang sampai user memilih keluar.</p>
+            </div>
+            <div class="feature">
+                <h3>3. Percabangan</h3>
+                <p>Switch-case untuk menangani pilihan menu dan if-else untuk validasi.</p>
+            </div>
+            <div class="feature">
+                <h3>4. Variabel dan Tipe Data</h3>
+                <p>Menggunakan double untuk saldo dan int untuk pilihan menu.</p>
+            </div>
+        </div>
+        
+        <h2>Penjelasan Konsep Penting</h2>
+        <div class="explanation-box">
+            <h3>Validasi Input</h3>
+            <p>Program melakukan validasi pada setor tunai (harus > 0) dan tarik tunai (harus > 0 dan ≤ saldo). Ini mencegah kesalahan seperti setor negatif atau tarik melebihi saldo.</p>
+            
+            <h3>Manajemen State</h3>
+            <p>Variabel 'saldo' menyimpan state/keadaan akun selama program berjalan. Setiap transaksi mengubah nilai saldo sesuai operasi yang dilakukan.</p>
+            
+            <h3>User Experience</h3>
+            <p>Tampilan menu yang jelas dengan garis pemisah ("==========") membuat program lebih mudah dibaca dan digunakan oleh pengguna.</p>
+        </div>
+        
+        <div class="explanation-box" style="background-color: #fff3e0; border-left-color: #FF9800;">
+            <h2>Kelebihan Program</h2>
+            <ul style="margin-left: 20px;">
+                <li><strong>Sederhana dan Mudah Dipahami:</strong> Kode terstruktur dengan baik</li>
+                <li><strong>Validasi Input:</strong> Mencegah operasi yang tidak valid</li>
+                <li><strong>User-Friendly:</strong> Tampilan menu yang jelas</li>
+                <li><strong>Modular:</strong> Setiap fungsi dipisahkan dalam case yang berbeda</li>
+                <li><strong>Ekstensibel:</strong> Mudah ditambahkan fitur baru</li>
+            </ul>
+        </div>
+    </div>
+        <footer>
+        <div class="footer-content">
+            <div class="copyright">
+                <p>&copy; 2025 RAFI MASIH PEMULA</p>
+            </div>
+           
+        </div>
+    </footer>
+</body>
+</html>
